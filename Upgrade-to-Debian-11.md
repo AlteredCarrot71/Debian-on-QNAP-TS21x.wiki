@@ -8,7 +8,7 @@ We decided to follow the second option.
 
 You need root privileges to walk through the whole upgrade process, so please check that you could use `su -` command.
 
-IMPORTANT!
+IMPORTANT!  
 You need a working Debian 10 environment. The upgrade process doesn't work from other OSes (for eg.: factory default QTS).
 
 ### Pinning the kernel image
