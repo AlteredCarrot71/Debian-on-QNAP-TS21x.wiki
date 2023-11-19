@@ -37,4 +37,7 @@ After the reboot, the Debian installer will start automatically.
 
 ### Installing Debian
 Please note that files may be deleted during the installation of Debian!
+The Debian installer is the same, than what we're used to on desktops. 
+Login into your NAS with SSH as user `installer` with the password `install`.
+The installation itself should be pretty standard and you can follow the [installation guide](http://www.debian.org/releases/buster/armel/).
 
