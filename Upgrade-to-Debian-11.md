@@ -8,6 +8,9 @@ We decided to follow the second option.
 
 You need root privileges to walk through the whole upgrade process, so please check that you could use `su -` command.
 
+IMPORTANT!
+You need a working Debian 10 environment. The upgrade process doesn't work from other OSes (for eg.: factory default QTS).
+
 ### Pinning the kernel image
 If you don't do it before for your own purpose, you need to "pin" the kernel image, via apt.  
 The "pin" means that apt tries to resolve an access path for a specific package from a given repository and priority.  
