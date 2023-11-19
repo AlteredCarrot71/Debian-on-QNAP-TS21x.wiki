@@ -19,10 +19,22 @@ cat /dev/mtdblock3 > mtd3
 cat /dev/mtdblock4 > mtd4
 cat /dev/mtdblock5 > mtd5
 ```
+And finally backup this files with your desktop.
 
 ### Download and flash the Debian installer
-
+Issue this commands to download the Debian installer and reboot the machine:
+```mkdir /tmp/debian
+cd /tmp/debian
+busybox wget http://ftp.debian.org/debian/dists/buster/main/installer-armel/current/images/kirkwood/network-console/qnap/ts-21x/initrd
+busybox wget http://ftp.debian.org/debian/dists/buster/main/installer-armel/current/images/kirkwood/network-console/qnap/ts-21x/kernel-6281
+busybox wget http://ftp.debian.org/debian/dists/buster/main/installer-armel/current/images/kirkwood/network-console/qnap/ts-21x/kernel-6282
+busybox wget http://ftp.debian.org/debian/dists/buster/main/installer-armel/current/images/kirkwood/network-console/qnap/ts-21x/flash-debian
+busybox wget http://ftp.debian.org/debian/dists/buster/main/installer-armel/current/images/kirkwood/network-console/qnap/ts-21x/model
+sh flash-debian
+reboot
+```
+After the reboot, the Debian installer will start automatically.
 
 ### Installing Debian
-Please note that files may deleted during the installation if Debian!
+Please note that files may be deleted during the installation of Debian!
 
