@@ -12,7 +12,7 @@ IMPORTANT!
 You need a working Debian 10 environment. The upgrade process doesn't work from other OSes (for eg.: factory default QTS).
 
 ### Pinning the kernel image
-If you don't do it before for your own purpose, you need to "pin" the kernel image, via apt.  
+If you haven't done it before for your own purposes, you need to "pin" the kernel image, via apt.  
 The "pin" means that apt tries to resolve an access path for a specific package from a given repository and priority.  
 
 If you don't have a preferences file in `/etc/apt` folder, you need to create it:  
