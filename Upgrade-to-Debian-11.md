@@ -69,7 +69,7 @@ Codename:	buster
 ```
 
 ### Update repositories
-In the next, you need to update the Debian repository settings from
+In the next, you need to update the Debian repository settings in the `/etc/apt/sources.list` from
 ```
 deb http://deb.debian.org/debian/ buster main
 deb-src http://deb.debian.org/debian/ buster main
