@@ -10,6 +10,7 @@ Please setup any file sharing in QTS.
 
 ### Making backup of flash partitions
 Login to your NAS with SSH, and issue the following commands:  
+```
 cd <your shared folder's full path>  
 cat /dev/mtdblock0 > mtd0  
 cat /dev/mtdblock1 > mtd1  
@@ -17,6 +18,7 @@ cat /dev/mtdblock2 > mtd2
 cat /dev/mtdblock3 > mtd3  
 cat /dev/mtdblock4 > mtd4
 cat /dev/mtdblock5 > mtd5
+```
 
 ### Download and flash the Debian installer
 
