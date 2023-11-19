@@ -65,7 +65,7 @@ Release:	10
 Codename:	buster
 ```
 
-### Update repository
+### Update repositories
 In the next, you need to update the Debian repository settings from
 ```
 deb http://deb.debian.org/debian/ buster main
@@ -89,4 +89,45 @@ deb-src http://security.debian.org/debian-security bullseye-security main
 
 with your favorite text editor.
 
-The first line needed for the pinned `linux-kernel-marvell` package, but the others will uses the bullseye repository.
+The first line is needed for the pinned `linux-kernel-marvell` package, but the others will uses the bullseye repository.
+
+### Upgrade to Debian 11
+
+At this point, your system is ready for the upgrade. You should do it with the following commands:  
+```
+apt-get update
+apt upgrade --without-new-pkgs -y
+apt-get full-upgrade -y
+reboot
+```
+
+After the reboot, verfiy the upgrade with
+```
+lsb_release -a
+```
+
+You should see the following output:
+```
+No LSB modules are available.
+Distributor ID: Debian
+Description:    Debian GNU/Linux 11 (bullseye)
+Release:        11
+Codename:       bullseye
+```
+
+And cheking the pinned package with `apt-cache policy linux-image-marvell`, you should see this:
+```
+linux-image-marvell:
+  Installed: 4.19+105+deb10u16
+  Candidate: 4.19+105+deb10u16
+  Version table:
+     5.10.197-1 500
+        500 http://deb.debian.org/debian bullseye/main armel Packages
+     5.10.191-1 500
+        500 http://security.debian.org/debian-security bullseye-security/main armel Packages
+ *** 4.19+105+deb10u16 900
+        500 http://deb.debian.org/debian buster/main armel Packages
+        100 /var/lib/dpkg/status
+```
+
+You're done :)
