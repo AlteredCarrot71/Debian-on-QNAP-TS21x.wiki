@@ -64,3 +64,29 @@ Description:	Debian GNU/Linux 10 (buster)
 Release:	10
 Codename:	buster
 ```
+
+### Update repository
+In the next, you need to update the Debian repository settings from
+```
+deb http://deb.debian.org/debian/ buster main
+deb-src http://deb.debian.org/debian/ buster main
+
+deb http://security.debian.org/debian-security buster/updates main
+deb-src http://security.debian.org/debian-security buster/updates main
+```
+
+to
+
+```
+deb http://deb.debian.org/debian/ buster main
+
+deb http://deb.debian.org/debian/ bullseye main
+deb-src http://deb.debian.org/debian/ bullseye main
+
+deb http://security.debian.org/debian-security bullseye-security main
+deb-src http://security.debian.org/debian-security bullseye-security main
+```
+
+with your favorite text editor.
+
+The first line needed for the pinned `linux-kernel-marvell` package, but the others will uses the bullseye repository.
