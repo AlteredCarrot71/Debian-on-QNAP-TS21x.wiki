@@ -6,11 +6,11 @@ Because all version above Debian 10 needs more space in flash memory to holds li
 
 We decided to follow the second option.
 
+You need root privileges to walk through the whole upgrade process, so please check that you could use `su -` command.
+
 ### Pinning the kernel image
 If you don't do it before for your own purpose, you need to "pin" the kernel image, via apt.  
 The "pin" means that apt tries to resolve an access path for a specific package from a given repository and priority.  
-
-First of all, you need to be a `root` via `su -`.  
 
 If you don't have a preferences file in `/etc/apt` folder, you need to create it:  
   
@@ -18,7 +18,7 @@ If you don't have a preferences file in `/etc/apt` folder, you need to create it
 touch /etc/apt/preferences
 ```  
   
-After that, open your favorite text editor (nano, vim, vi, etc.), and edit that file, and add these lines at the end:
+After that, open the file with your favorite text editor (nano, vim, vi, etc.), and add these lines at the end:
 ```
 Package: linux-image-marvell  
 Pin: release n=buster  
