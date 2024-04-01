@@ -39,11 +39,11 @@ After the pinning process, you need to update your current setup with following 
 apt-get update 
 apt-get upgrade -y
 apt-get dist-upgrade -y
-apt-get autoremove
-apt-get autoclean
+apt-get autoremove -y
+apt-get autoclean -y
 ```
 
-If you installed new packages, please restart your system:  
+If you installed new or removed obsolete packages, please restart your system:  
 ```
 reboot
 ```
