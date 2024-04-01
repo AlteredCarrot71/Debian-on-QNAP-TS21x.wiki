@@ -99,7 +99,7 @@ The first line is needed for the pinned `linux-kernel-marvell` package, but the 
 At this point, your system is ready for the upgrade. You should do it with the following commands:  
 ```
 apt-get update
-apt upgrade --without-new-pkgs -y
+apt-get upgrade --without-new-pkgs -y
 apt-get full-upgrade -y
 reboot
 ```
