@@ -118,7 +118,7 @@ Release:        11
 Codename:       bullseye
 ```
 
-And cheking the pinned package with `apt-cache policy linux-image-marvell`, you should see this:
+And cheking the pinned package with `apt-cache policy linux-image-marvell`, you should see similar, like this:
 ```
 linux-image-marvell:
   Installed: 4.19+105+deb10u16
