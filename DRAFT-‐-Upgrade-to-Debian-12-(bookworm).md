@@ -1,15 +1,9 @@
 ### Disclaimer
 
-Because all version above Debian 10 needs more space in flash memory to hold linux kernel, there are two ways to achieve it:  
-1. Arnaud Mouiche [created a script](https://github.com/amouiche/qnap_mtd_resize_for_bullseye), which resizes partitions to accommodate newer kernels. But the rollback to original firmware needs manual work.
-2. Upgrade the Debian OS with keeping old linux kernel.  
-
-We decided to follow the second option.
-
 You need root privileges to walk through the whole upgrade process, so please check that you could use `su -` command.
 
 IMPORTANT!  
-You need a working Debian 10 environment. The upgrade process doesn't work from other OSes (for eg.: factory default QTS).
+You need a working Debian 11 environment. The upgrade process doesn't work from other OSes (for eg.: factory default QTS).
 
 ### Pinning the kernel image
 If you haven't done it before for your own purposes, you need to "pin" the kernel image, via apt.  
@@ -62,24 +56,14 @@ lsb_release -a
 You should see the following output:  
 ```
 No LSB modules are available.
-Distributor ID:	Debian
-Description:	Debian GNU/Linux 10 (buster)
-Release:	10
-Codename:	buster
+Distributor ID: Debian
+Description:    Debian GNU/Linux 11 (bullseye)
+Release:        11
+Codename:       bullseye
 ```
 
 ### Update repositories
 In the next, you need to update the Debian repository settings in the `/etc/apt/sources.list` from
-```
-deb http://deb.debian.org/debian/ buster main
-deb-src http://deb.debian.org/debian/ buster main
-
-deb http://security.debian.org/debian-security buster/updates main
-deb-src http://security.debian.org/debian-security buster/updates main
-```
-
-to
-
 ```
 deb http://deb.debian.org/debian/ buster main
 
@@ -90,9 +74,21 @@ deb http://security.debian.org/debian-security bullseye-security main
 deb-src http://security.debian.org/debian-security bullseye-security main
 ```
 
+to
+
+```
+deb http://deb.debian.org/debian/ buster main
+
+deb http://deb.debian.org/debian/ bookworm main
+deb-src http://deb.debian.org/debian/ bookworm main
+
+deb http://security.debian.org/debian-security bookworm-security main
+deb-src http://security.debian.org/debian-security bookworm-security main
+```
+
 with your favorite text editor.
 
-The first line is needed for the pinned `linux-kernel-marvell` package, but the others will uses the bullseye repository.
+The first line is needed for the pinned `linux-kernel-marvell` package, but the others will uses the bookworm repository.
 
 ### Upgrade to Debian 11
 
