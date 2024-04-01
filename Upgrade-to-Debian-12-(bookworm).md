@@ -100,7 +100,12 @@ apt-get full-upgrade -y
 reboot
 ```
 
-After the reboot, verfiy the upgrade with
+After the reboot, remove the obsolete packages with
+```
+apt-get autoremove -y
+apt-get autoclean
+```
+, and verfiy the upgrade with
 ```
 lsb_release -a
 ```
@@ -109,9 +114,9 @@ You should see the following output:
 ```
 No LSB modules are available.
 Distributor ID: Debian
-Description:    Debian GNU/Linux 11 (bullseye)
-Release:        11
-Codename:       bullseye
+Description:    Debian GNU/Linux 12 (bookworm)
+Release:        12
+Codename:       bookworm
 ```
 
 And cheking the pinned package with `apt-cache policy linux-image-marvell`, you should see similar, like this:
@@ -120,10 +125,10 @@ linux-image-marvell:
   Installed: 4.19+105+deb10u16
   Candidate: 4.19+105+deb10u16
   Version table:
-     5.10.197-1 500
-        500 http://deb.debian.org/debian bullseye/main armel Packages
-     5.10.191-1 500
-        500 http://security.debian.org/debian-security bullseye-security/main armel Packages
+     6.1.76-1 500
+        500 http://deb.debian.org/debian bookworm/main armel Packages
+     6.1.69-1 500
+        500 http://security.debian.org/debian-security bookworm-security/main armel Packages
  *** 4.19+105+deb10u16 900
         500 http://deb.debian.org/debian buster/main armel Packages
         100 /var/lib/dpkg/status
